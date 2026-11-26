@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Horta Automizada Urbanizada</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f8f1;
+    color: #24452e;
+}
+
+header {
+    background: linear-gradient(120deg, #14532d, #43a66b);
+    color: white;
+    padding: 25px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    margin-top: 8px;
+    color: #e0f7e5;
+}
+
+.status {
+    background: #ffffff25;
+    padding: 12px 16px;
+    border-radius: 25px;
+}
+
+main {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.boas-vindas {
+    margin-bottom: 25px;
+}
+
+.boas-vindas h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.boas-vindas p {
+    color: #617566;
+}
+
+.metricas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card, .painel {
+    background: white;
+    padding: 22px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px #174d2010;
+    border: 1px solid #e0ebe0;
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #607565;
+}
+
+.numero {
+    font-size: 30px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+    color: #21834a;
+}
+
+.pequeno {
+    font-size: 12px;
+    color: #738477;
+}
+
+.conteudo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.painel h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.descricao {
+    color: #728075;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.controle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e7eee7;
+}
+
+.controle:last-child {
+    border-bottom: none;
+}
+
+.controle p {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.controle small {
+    display: block;
+    font-size: 12px;
+    font-weight: normal;
+    color: #728075;
+    margin-top: 5px;
+}
+
+button {
+    border: none;
+    padding: 11px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #25834b;
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.94);
+}
+
+button.desligado {
+    background: #e4eee5;
+    color: #245632;
+}
+
+button.ativo {
+    background: #dff5e4;
+    color: #176b35;
+}
+
+input[type="range"] {
+    width: 110px;
+    accent-color: #25834b;
+}
+
+.planta {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    background: #f6faf5;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.emoji {
+    font-size: 28px;
+    background: #e1f3e3;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.planta-info {
+    flex: 1;
+}
+
+.planta-info strong {
+    display: block;
+    font-size: 14px;
+}
+
+.planta-info small {
+    display: block;
+    margin-top: 5px;
+    color: #728075;
+}
+
+.etiqueta {
+    background: #dff5e4;
+    color: #176b35;
+    font-size: 11px;
+    padding: 6px 8px;
+    border-radius: 20px;
+}
+
+.adicionar {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.adicionar input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #d8e5d8;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.barra {
+    background: #e5eee5;
+    height: 9px;
+    border-radius: 20px;
+    margin-top: 12px;
+    overflow: hidden;
+}
+
+.barra div {
+    height: 100%;
+    width: 62%;
+    background: #38a35d;
+    transition: width 0.3s;
+}
+
+.historico {
+    margin-top: 20px;
+}
+
+#historico {
+    padding-left: 20px;
+    color: #657668;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #728075;
+    font-size: 13px;
+}
+
+#mensagem {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 15px 20px;
+    background: #14532d;
+    color: white;
+    border-radius: 12px;
+    display: none;
+    box-shadow: 0 5px 20px #0002;
+}
+
+@media (max-width: 800px) {
+    .metricas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .conteudo {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    header {
+        padding: 22px;
+    }
+
+    .metricas {
+        gap: 10px;
+    }
+
+    .card, .painel {
+        padding: 15px;
+    }
+
+    .numero {
+        font-size: 25px;
+    }
+
+    .etiqueta {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>🌱 Horta Automizada Urbanizada</h1>
+        <p>Painel inteligente de controle da sua horta</p>
+    </div>
+
+    <div class="status">
+        🟢 Modo de demonstração
+    </div>
+</header>
+
+<main>
+
+    <section class="boas-vindas">
+        <h2>Bem-vindo à sua horta! 🌿</h2>
+        <p>Controle os cuidados e acompanhe suas plantas em um só lugar.</p>
+    </section>
+
+    <section class="metricas">
+
+        <div class="card">
+            <h3>💧 Umidade do solo</h3>
+            <div class="numero"><span id="umidade">62</span>%</div>
+            <p class="pequeno" id="estadoUmidade">Umidade adequada</p>
+            <div class="barra">
+                <div id="barraUmidade"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>🌡️ Temperatura</h3>
+            <div class="numero">25°C</div>
+            <p class="pequeno">Valor ilustrativo</p>
+        </div>
+
+        <div class="card">
+            <h3>🚿 Irrigação</h3>
+            <div class="numero" id="estadoRega"
+                 style="font-size:23px">Desligada</div>
+            <p class="pequeno">Controle da rega</p>
+        </div>
+
+        <div class="card">
+            <h3>🪴 Minhas plantas</h3>
+            <div class="numero" id="quantidade">3</div>
+            <p class="pequeno">Plantas cadastradas</p>
+        </div>
+
+    </section>
+
+    <section class="conteudo">
+
+        <div class="painel">
+            <h2>⚙️ Controle da horta</h2>
+            <p class="descricao">
+                Ajuste os comandos e simule o funcionamento.
+            </p>
+
+            <div class="controle">
+                <div>
+                    <p>Irrigação automática</p>
+                    <small>Ative ou pause a automação.</small>
+                </div>
+                <button id="automatico" class="ativo"
+                    onclick="alternarAutomatico()">
+                    Ligada
+                </button>
+            </div>
+
+            <div class="controle">
+                <div>
+                    <p>Irrigação manual</p>
+                    <small>Inicie ou pare a rega.</small>
+                </div>
+                <button id="rega" onclick="alternarRega()">
+                    Iniciar rega
+                </button>
+            </div>
+
+            <div class="controle">
+                <div>
+                    <p>Umidade do solo</p>
+                    <small>Teste diferentes níveis.</small>
+                </div>
+                <div>
+                    <input type="range" id="controleUmidade"
+                        min="10" max="100" value="62"
+                        oninput="alterarUmidade(this.value)">
+                    <strong id="valorUmidade">62%</strong>
+                </div>
+            </div>
+
+            <div class="controle">
+                <div>
+                    <p>💡 Luz de cultivo</p>
+                    <small>Simule a iluminação auxiliar.</small>
+                </div>
+                <button id="luz" class="desligado"
+                    onclick="alternarLuz()">
+                    Ligar luz
+                </button>
+            </div>
+
+            <div class="controle">
+                <div>
+                    <p>Reiniciar controles</p>
+                    <small>Volte às configurações iniciais.</small>
+                </div>
+                <button class="desligado" onclick="reiniciar()">
+                    Reiniciar
+                </button>
+            </div>
+        </div>
+
+        <div class="painel">
+            <h2>🪴 Minhas plantas</h2>
+            <p class="descricao">
+                Cadastre e acompanhe as plantas da sua horta.
+            </p>
+
+            <div id="listaPlantas">
+                <div class="planta">
+                    <div class="emoji">🥬</div>
+                    <div class="planta-info">
+                        <strong>Alface</strong>
+                        <small>Horta vertical</small>
+                    </div>
+                    <span class="etiqueta">Crescendo</span>
+                </div>
+
+                <div class="planta">
+                    <div class="emoji">🌿</div>
+                    <div class="planta-info">
+                        <strong>Manjericão</strong>
+                        <small>Vaso reciclado</small>
+                    </div>
+                    <span class="etiqueta">Saudável</span>
+                </div>
+
+                <div class="planta">
+                    <div class="emoji">🍃</div>
+                    <div class="planta-info">
+                        <strong>Hortelã</strong>
+                        <small>Vaso reutilizado</small>
+                    </div>
+                    <span class="etiqueta">Crescendo</span>
+                </div>
+            </div>
+
+            <form class="adicionar" onsubmit="adicionarPlanta(event)">
+                <input id="nomePlanta"
+                    placeholder="Nome da nova planta"
+                    maxlength="35" required>
+                <button type="submit">Adicionar</button>
+            </form>
+
+        </div>
+    </section>
+
+    <section class="conteudo historico">
+
+        <div class="painel">
+            <h2>⏰ Horários de rega</h2>
+            <p class="descricao">
+                Escolha os horários que deseja simular.
+            </p>
+
+            <div class="controle">
+                <div>
+                    <p>Rega da manhã</p>
+                    <small>07:00</small>
+                </div>
+                <input type="checkbox" checked
+                    onchange="registrar('Horário da manhã alterado')">
+            </div>
+
+            <div class="controle">
+                <div>
+                    <p>Rega da tarde</p>
+                    <small>17:00</small>
+                </div>
+                <input type="checkbox"
+                    onchange="registrar('Horário da tarde alterado')">
+            </div>
+
+            <p class="pequeno">
+                Os horários não acionam equipamentos reais.
+            </p>
+        </div>
+
+        <div class="painel">
+            <h2>📋 Histórico</h2>
+            <p class="descricao">Acompanhe suas últimas ações.</p>
+            <ul id="historico">
+                <li>Painel iniciado em modo de demonstração.</li>
+            </ul>
+            <button class="desligado"
+                style="margin-top:12px"
+                onclick="limparHistorico()">
+                Limpar histórico
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    🌱 Horta Automizada Urbanizada<br>
+    Tecnologia, sustentabilidade e cuidado com as plantas.
+    <br><br>
+    <span>Versão de demonstração — sensores e equipamentos reais não conectados.</span>
+</footer>
+
+<div id="mensagem"></div>
+
+<script>
+let regaLigada = false;
+let automaticoLigado = true;
+let luzLigada = false;
+let temporizador;
+
+function avisar(texto) {
+    const caixa = document.getElementById("mensagem");
+    caixa.textContent = texto;
+    caixa.style.display = "block";
+
+    clearTimeout(temporizador);
+    temporizador = setTimeout(() => {
+        caixa.style.display = "none";
+    }, 2500);
+}
+
+function registrar(texto) {
+    const lista = document.getElementById("historico");
+    const item = document.createElement("li");
+    const hora = new Date().toLocaleTimeString("pt-BR", {
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+
+    item.textContent = hora + " — " + texto;
+    lista.prepend(item);
+}
+
+function alternarAutomatico() {
+    automaticoLigado = !automaticoLigado;
+
+    const botao = document.getElementById("automatico");
+    botao.textContent = automaticoLigado ? "Ligada" : "Desligada";
+    botao.className = automaticoLigado ? "ativo" : "desligado";
+
+    registrar("Irrigação automática " +
+        (automaticoLigado ? "ativada" : "pausada"));
+
+    avisar("Automação " +
+        (automaticoLigado ? "ativada" : "pausada") +
+        " na simulação.");
+}
+
+function alternarRega() {
+    regaLigada = !regaLigada;
+
+    const botao = document.getElementById("rega");
+    botao.textContent = regaLigada ? "Parar rega" : "Iniciar rega";
+    botao.className = regaLigada ? "desligado" : "";
+
+    document.getElementById("estadoRega").textContent =
+        regaLigada ? "Ligada" : "Desligada";
+
+    registrar(regaLigada
+        ? "Rega manual iniciada"
+        : "Rega manual encerrada");
+
+    avisar(regaLigada
+        ? "Rega simulada iniciada!"
+        : "Rega simulada encerrada.");
+}
+
+function alterarUmidade(valor) {
+    valor = Number(valor);
+
+    document.getElementById("umidade").textContent = valor;
+    document.getElementById("valorUmidade").textContent = valor + "%";
+    document.getElementById("barraUmidade").style.width = valor + "%";
+
+    let estado;
+
+    if (valor < 35) {
+        estado = "Solo seco: pode precisar de água";
+    } else if (valor > 80) {
+        estado = "Solo muito úmido";
+    } else {
+        estado = "Umidade adequada";
+    }
+
+    document.getElementById("estadoUmidade").textContent = estado;
+}
+
+function alternarLuz() {
+    luzLigada = !luzLigada;
+
+    const botao = document.getElementById("luz");
+    botao.textContent = luzLigada ? "Desligar luz" : "Ligar luz";
+    botao.className = luzLigada ? "ativo" : "desligado";
+
+    registrar("Luz de cultivo " +
+        (luzLigada ? "ligada" : "desligada"));
+
+    avisar("Luz " +
+        (luzLigada ? "ligada" : "desligada") +
+        " na simulação.");
+}
+
+function adicionarPlanta(evento) {
+    evento.preventDefault();
+
+    const campo = document.getElementById("nomePlanta");
+    const nome = campo.value.trim();
+
+    if (!nome) return;
+
+    const planta = document.createElement("div");
+    planta.className = "planta";
+
+    const emoji = document.createElement("div");
+    emoji.className = "emoji";
+    emoji.textContent = "🌱";
+
+    const info = document.createElement("div");
+    info.className = "planta-info";
+
+    const titulo = document.createElement("strong");
+    titulo.textContent = nome;
+
+    const detalhe = document.createElement("small");
+    detalhe.textContent = "Nova planta cadastrada";
+
+    info.append(titulo, detalhe);
+
+    const etiqueta = document.createElement("span");
+    etiqueta.className = "etiqueta";
+    etiqueta.textContent = "Cadastrada";
+
+    planta.append(emoji, info, etiqueta);
+    document.getElementById("listaPlantas").appendChild(planta);
+
+    document.getElementById("quantidade").textContent =
+        document.getElementById("listaPlantas").children.length;
+
+    registrar("Planta adicionada: " + nome);
+    campo.value = "";
+    avisar(nome + " foi adicionada à horta!");
+}
+
+function limparHistorico() {
+    document.getElementById("historico").replaceChildren();
+    avisar("Histórico limpo.");
+}
+
+function reiniciar() {
+    automaticoLigado = true;
+    regaLigada = false;
+    luzLigada = false;
+
+    document.getElementById("automatico").textContent = "Ligada";
+    document.getElementById("automatico").className = "ativo";
+
+    document.getElementById("rega").textContent = "Iniciar rega";
+    document.getElementById("rega").className = "";
+
+    document.getElementById("estadoRega").textContent = "Desligada";
+
+    document.getElementById("luz").textContent = "Ligar luz";
+    document.getElementById("luz").className = "desligado";
+
+    document.getElementById("controleUmidade").value = 62;
+    alterarUmidade(62);
+
+    registrar("Controles reiniciados");
+    avisar("Controles reiniciados!");
+}
+</script>
+
+</body>
+</html>
